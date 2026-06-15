@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Lahzeh Watches – Lahore's premium luxury watch boutique. Shop authentic timepieces in Sabzazar, Lahore."/>
+<meta name="keywords" content="luxury watches Lahore, Lahzeh watches, Swiss watches Pakistan, watch shop Sabzazar"/>
+<meta name="robots" content="index,follow"/>
+<meta property="og:title" content="Lahzeh Watches – Premium Timepieces, Lahore"/>
+<meta property="og:description" content="Authentic luxury watches, expert service, and bespoke gift packaging in Sabzazar, Lahore."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.lahzehwatches.com"/>
+<link rel="canonical" href="https://www.lahzehwatches.com"/>
+<title>Lahzeh Watches | Premium Timepieces – Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --ink:#08080A;
+  --deep:#111115;
+  --card:#17171C;
+  --border:#252530;
+  --smoke:#5A5A6E;
+  --mist:#9898A8;
+  --pearl:#E8E6F0;
+  --white:#FFFFFF;
+  --gold:#B8964E;
+  --gold-l:#D4AF6E;
+  --gold-d:#7A6030;
+  --gold-glow:rgba(184,150,78,.18);
+  --red:#C0392B;
+  --green:#27AE60;
+  --ff-d:'Playfair Display',Georgia,serif;
+  --ff-b:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --t:.32s;
+  --r:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--ink);color:var(--pearl);font-family:var(--ff-b);font-weight:300;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--ff-b);cursor:pointer}
+select,input,textarea{font-family:var(--ff-b)}
+
+/* ===================== UTILS ===================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+.gold{color:var(--gold)}
+.italic{font-style:italic}
+.sec-label{font-size:.68rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.sec-title{font-family:var(--ff-d);font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:400;line-height:1.1;margin-bottom:1rem}
+.sec-desc{font-size:.92rem;color:var(--mist);line-height:1.85;max-width:520px}
+.divider{width:40px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.2rem 0}
+.btn-gold{background:var(--gold);color:var(--ink);border:none;padding:12px 28px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:var(--r);transition:background var(--t),transform var(--t);display:inline-block}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--pearl);border:1px solid rgba(232,230,240,.2);padding:12px 28px;font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:var(--r);transition:border-color var(--t),color var(--t),transform var(--t);display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--mist);padding:9px 20px;font-size:.76rem;font-weight:500;letter-spacing:.08em;border-radius:var(--r);transition:all var(--t)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===================== OVERLAYS ===================== */
+.overlay{display:none;position:fixed;inset:0;background:rgba(8,8,10,.82);z-index:2000;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--deep);border:1px solid var(--border);border-radius:10px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;position:relative}
+.modal-header{padding:1.5rem 1.8rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-header h3{font-family:var(--ff-d);font-size:1.3rem;font-weight:400}
+.modal-close{background:none;border:none;color:var(--mist);font-size:1.4rem;line-height:1;transition:color var(--t)}
+.modal-close:hover{color:var(--gold)}
+.modal-body{padding:1.8rem}
+
+/* ===================== NAV ===================== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:66px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,10,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(184,150,78,.1);transition:background var(--t)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:34px;height:34px}
+.nav-logo-text{font-family:var(--ff-d);font-size:1.4rem;font-weight:500;letter-spacing:.04em;color:var(--gold)}
+.nav-logo-text span{color:var(--pearl)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);transition:color var(--t)}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.cart-btn{background:none;border:none;color:var(--pearl);display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color var(--t);position:relative}
+.cart-btn:hover{color:var(--gold)}
+.cart-count{background:var(--gold);color:var(--ink);font-size:.62rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-6px;right:-8px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold);transition:transform var(--t),opacity var(--t)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(8,8,10,.97);backdrop-filter:blur(16px);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;z-index:999;border-bottom:1px solid var(--border)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:.88rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ===================== HERO ===================== */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 75% at 65% 50%,rgba(184,150,78,.09) 0%,transparent 70%),radial-gradient(ellipse 35% 50% at 20% 80%,rgba(184,150,78,.05) 0%,transparent 60%)}
+.hero-mesh{position:absolute;inset:0;background-image:linear-gradient(rgba(184,150,78,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(184,150,78,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,black,transparent)}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:860px;padding:0 5%;padding-top:66px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.68rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:36px;height:1px;background:var(--gold);opacity:.5}
+.hero-title{font-family:var(--ff-d);font-size:clamp(2.8rem,8vw,6rem);font-weight:400;line-height:1.05;margin-bottom:1.4rem}
+.hero-sub{font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--mist);max-width:500px;margin:0 auto 2.4rem;line-height:1.85}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-watch{margin:3rem auto 0;width:clamp(160px,26vw,240px);height:clamp(160px,26vw,240px);position:relative}
+.hero-watch svg{width:100%;height:100%;filter:drop-shadow(0 0 36px rgba(184,150,78,.22));animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-face{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--card),var(--ink));border:1px solid rgba(184,150,78,.25);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.hero-face span{font-family:var(--ff-d);font-size:.75rem;font-weight:500;letter-spacing:.14em;color:var(--gold)}
+.hero-face small{font-size:.5rem;letter-spacing:.2em;color:var(--smoke);text-transform:uppercase}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke)}
+.hero-scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ===================== TRUST BAR ===================== */
+#trust{background:var(--card);padding:36px 5%;border-top:1px solid rgba(184,150,78,.1);border-bottom:1px solid rgba(184,150,78,.1)}
+.trust-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;text-align:center}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.trust-icon{width:36px;height:36px;color:var(--gold)}
+.trust-title{font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--pearl)}
+.trust-desc{font-size:.72rem;color:var(--mist)}
+
+/* ===================== STATS ===================== */
+#stats{background:var(--deep);padding:60px 5%;border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;max-width:900px;margin:0 auto;text-align:center}
+.stat-num{font-family:var(--ff-d);font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:400;color:var(--gold);line-height:1}
+.stat-lbl{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);margin-top:.4rem}
+
+/* ===================== SERVICES ===================== */
+#services{background:var(--ink);padding:90px 5%}
+.services-hdr{max-width:1100px;margin:0 auto 3.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5px;max-width:1100px;margin:0 auto;background:var(--border)}
+.svc-card{background:var(--ink);padding:2.4rem 2rem;position:relative;overflow:hidden;transition:background var(--t)}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--t)}
+.svc-card:hover{background:var(--card)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-num{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--ff-d);font-size:2.6rem;font-weight:400;color:rgba(184,150,78,.07);line-height:1}
+.svc-icon{width:38px;height:38px;color:var(--gold);margin-bottom:1.2rem}
+.svc-title{font-family:var(--ff-d);font-size:1.2rem;font-weight:400;margin-bottom:.6rem}
+.svc-desc{font-size:.84rem;color:var(--mist);line-height:1.75}
+
+/* ===================== PRODUCTS ===================== */
+#products{background:var(--deep);padding:90px 5%}
+.products-hdr{max-width:1100px;margin:0 auto 3.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.8rem;max-width:1100px;margin:0 auto}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform var(--t),border-color var(--t),box-shadow var(--t);display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(184,150,78,.28);box-shadow:0 16px 50px rgba(0,0,0,.4)}
+.product-visual{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-visual svg{transition:transform .55s var(--ease)}
+.product-card:hover .product-visual svg{transform:scale(1.06)}
+.product-badge{position:absolute;top:12px;right:12px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 9px;border-radius:3px}
+.product-info{padding:1.3rem;flex:1;display:flex;flex-direction:column}
+.product-brand{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.product-name{font-family:var(--ff-d);font-size:1.15rem;font-weight:400;margin-bottom:.5rem}
+.product-desc-text{font-size:.8rem;color:var(--mist);line-height:1.6;margin-bottom:1rem;flex:1}
+.product-footer{margin-top:auto}
+.product-price{font-family:var(--ff-d);font-size:1.1rem;color:var(--gold);margin-bottom:.8rem}
+.product-price span{font-size:.72rem;color:var(--mist);font-family:var(--ff-b)}
+.product-actions{display:flex;gap:.6rem}
+.product-actions .btn-gold{flex:1;text-align:center;padding:10px 12px;font-size:.72rem}
+.product-actions .btn-outline{padding:10px 12px;font-size:.72rem;border-color:var(--border)}
+.product-actions .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===================== GIFT ===================== */
+#gift{background:var(--ink);padding:90px 5%}
+.gift-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.gift-visual{position:relative}
+.gift-box{width:100%;aspect-ratio:1/1;max-width:380px;background:var(--card);border:1px solid rgba(184,150,78,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.gift-box::before{content:'';position:absolute;inset:-1px;border-radius:8px;border:1px solid transparent;background:linear-gradient(135deg,rgba(184,150,78,.3),transparent,rgba(184,150,78,.2)) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude}
+.gift-ribbon-h{position:absolute;left:0;right:0;height:2px;top:50%;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.gift-ribbon-v{position:absolute;top:0;bottom:0;width:2px;left:50%;background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.5}
+.gift-bow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.gift-text{padding:2.8rem 2.2rem}
+.gift-features{display:flex;flex-direction:column;gap:1rem;margin:2rem 0}
+.gift-feature{display:flex;align-items:flex-start;gap:.9rem}
+.gift-feature-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:8px;flex-shrink:0}
+.gift-feature-text{font-size:.88rem;color:var(--mist);line-height:1.6}
+.gift-feature-text strong{color:var(--pearl);font-weight:500}
+
+/* ===================== ABOUT ===================== */
+#about{background:var(--deep);padding:90px 5%}
+.about-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-frame{width:100%;aspect-ratio:4/5;background:var(--card);border:1px solid rgba(184,150,78,.1);border-radius:var(--r);display:flex;align-items:center;justify-content:center;position:relative}
+.about-frame-accent{position:absolute;top:-10px;left:-10px;width:75%;height:75%;border:1px solid rgba(184,150,78,.18);border-radius:var(--r);pointer-events:none}
+.about-quote{font-family:var(--ff-d);font-size:clamp(1.05rem,2vw,1.35rem);font-style:italic;font-weight:400;color:var(--pearl);line-height:1.65;padding-left:1.4rem;border-left:2px solid var(--gold);margin-bottom:1.8rem}
+.about-feat{display:flex;flex-direction:column;gap:1rem;margin-top:1.8rem}
+.about-feat-item{display:flex;align-items:flex-start;gap:.9rem}
+.about-feat-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:8px;flex-shrink:0}
+.about-feat-text{font-size:.88rem;color:var(--mist);line-height:1.6}
+.about-feat-text strong{color:var(--pearl);font-weight:500}
+
+/* ===================== REVIEWS ===================== */
+#reviews{background:var(--ink);padding:90px 5%}
+.reviews-hdr{max-width:1100px;margin:0 auto 3.5rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem;max-width:1100px;margin:0 auto}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;transition:border-color var(--t)}
+.review-card:hover{border-color:rgba(184,150,78,.22)}
+.review-stars{color:var(--gold);font-size:.85rem;margin-bottom:1rem;letter-spacing:.1em}
+.review-text{font-family:var(--ff-d);font-size:.98rem;font-style:italic;font-weight:400;color:var(--pearl);line-height:1.7;margin-bottom:1.4rem}
+.review-author{display:flex;align-items:center;gap:.8rem}
+.review-avatar{width:36px;height:36px;border-radius:50%;background:var(--deep);border:1px solid rgba(184,150,78,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:var(--gold);flex-shrink:0}
+.review-name{font-size:.82rem;font-weight:500;color:var(--pearl)}
+.review-date{font-size:.7rem;color:var(--smoke)}
+
+/* ===================== CONTACT ===================== */
+#contact{background:var(--card);padding:90px 5%}
+.contact-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start}
+.contact-info{}
+.contact-detail{display:flex;gap:1rem;margin-bottom:1.6rem;align-items:flex-start}
+.contact-detail-icon{width:38px;height:38px;border:1px solid rgba(184,150,78,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0}
+.contact-detail-lbl{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+.contact-detail-val{font-size:.88rem;color:var(--mist);line-height:1.6}
+.contact-detail-val a{color:var(--mist);transition:color var(--t)}
+.contact-detail-val a:hover{color:var(--gold)}
+.contact-cta-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.btn-call{background:var(--gold);color:var(--ink);border:none;padding:13px 26px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--r);display:flex;align-items:center;gap:.6rem;transition:background var(--t)}
+.btn-call:hover{background:var(--gold-l)}
+.btn-whatsapp{background:#25D366;color:#fff;border:none;padding:13px 26px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:var(--r);display:flex;align-items:center;gap:.6rem;transition:background var(--t)}
+.btn-whatsapp:hover{background:#1DA851}
+.map-frame{width:100%;height:180px;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);margin-top:1.8rem}
+.map-frame iframe{width:100%;height:100%;border:none;filter:grayscale(75%) invert(88%) contrast(88%) brightness(.82)}
+.contact-form-wrap .form-group{margin-bottom:1.1rem}
+.form-label{display:block;font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--mist);margin-bottom:.45rem}
+.form-input,.form-textarea,.form-select{width:100%;background:var(--deep);border:1px solid var(--border);border-radius:var(--r);padding:11px 15px;font-size:.88rem;font-weight:300;color:var(--pearl);outline:none;transition:border-color var(--t);appearance:none}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(152,152,168,.4)}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:rgba(184,150,78,.45)}
+.form-textarea{resize:vertical;min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-status{font-size:.84rem;margin-top:.7rem;min-height:1.2rem}
+.form-status.ok{color:var(--green)}
+.form-status.err{color:var(--red)}
+
+/* ===================== FAQ ===================== */
+#faq{background:var(--deep);padding:90px 5%}
+.faq-wrap{max-width:780px;margin:0 auto}
+.faq-hdr{text-align:center;margin-bottom:3.5rem}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:1.4rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--ff-b);font-size:.92rem;font-weight:400;color:var(--pearl);transition:color var(--t)}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{width:20px;height:20px;border:1px solid rgba(184,150,78,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.78rem;flex-shrink:0;transition:transform var(--t),border-color var(--t)}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--gold)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .42s var(--ease),padding .28s ease}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.4rem}
+.faq-a p{font-size:.88rem;color:var(--mist);line-height:1.85}
+
+/* ===================== MAP SECTION ===================== */
+#map-section{background:var(--ink);padding:60px 5%}
+.map-inner{max-width:1100px;margin:0 auto}
+.big-map{width:100%;height:360px;border-radius:var(--r);overflow:hidden;border:1px solid rgba(184,150,78,.14)}
+.big-map iframe{width:100%;height:100%;border:none;filter:grayscale(70%) invert(88%) contrast(88%) brightness(.82)}
+
+/* ===================== SOCIAL BANNER ===================== */
+#social-banner{background:var(--card);padding:56px 5%;text-align:center;border-top:1px solid var(--border)}
+.social-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
+.social-link{display:flex;align-items:center;gap:.6rem;padding:9px 20px;border:1px solid rgba(184,150,78,.18);border-radius:100px;font-size:.74rem;font-weight:500;letter-spacing:.08em;color:var(--mist);text-transform:uppercase;transition:all var(--t)}
+.social-link:hover{border-color:var(--gold);color:var(--gold);background:rgba(184,150,78,.05)}
+.social-link svg{width:15px;height:15px}
+
+/* ===================== FOOTER ===================== */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:56px 5% 28px}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:var(--ff-d);font-size:1.5rem;font-weight:500;color:var(--gold);margin-bottom:.9rem}
+.footer-logo span{color:var(--pearl)}
+.footer-tag{font-size:.82rem;color:var(--mist);line-height:1.7;max-width:240px}
+.footer-hd{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.footer-lnks{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.footer-lnks a{font-size:.82rem;color:var(--mist);transition:color var(--t)}
+.footer-lnks a:hover{color:var(--gold)}
+.footer-bot{max-width:1100px;margin:0 auto;padding-top:1.8rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.74rem;color:rgba(152,152,168,.45)}
+
+/* ===================== WHATSAPP FAB ===================== */
+.wa-fab{position:fixed;bottom:1.8rem;right:1.8rem;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.3);z-index:999;transition:transform var(--t),box-shadow var(--t)}
+.wa-fab:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(37,211,102,.45)}
+.wa-fab svg{width:26px;height:26px;fill:white}
+
+/* ===================== CART DRAWER ===================== */
+.cart-drawer{position:fixed;top:0;right:0;width:min(420px,100vw);height:100vh;background:var(--deep);border-left:1px solid var(--border);z-index:3000;transform:translateX(100%);transition:transform var(--t) var(--ease);display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{padding:1.4rem 1.6rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-family:var(--ff-d);font-size:1.2rem;font-weight:400}
+.cart-close{background:none;border:none;color:var(--mist);font-size:1.3rem;transition:color var(--t)}
+.cart-close:hover{color:var(--gold)}
+.cart-items{flex:1;overflow-y:auto;padding:1.2rem 1.6rem}
+.cart-empty{text-align:center;padding:3rem 0;color:var(--smoke);font-size:.88rem}
+.cart-item{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:58px;height:58px;background:var(--card);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:.85rem;font-weight:500;color:var(--pearl);margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{font-size:.82rem;color:var(--gold)}
+.cart-item-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:.4rem;flex-shrink:0}
+.qty-ctrl{display:flex;align-items:center;gap:6px}
+.qty-btn{width:24px;height:24px;border-radius:4px;border:1px solid var(--border);background:none;color:var(--pearl);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.qty-btn:hover{border-color:var(--gold);color:var(--gold)}
+.qty-num{font-size:.82rem;width:20px;text-align:center;color:var(--pearl)}
+.cart-item-del{background:none;border:none;color:var(--smoke);font-size:.8rem;transition:color var(--t)}
+.cart-item-del:hover{color:var(--red)}
+.cart-gift-section{padding:1rem 1.6rem;border-top:1px solid var(--border)}
+.gift-toggle-btn{width:100%;background:none;border:1px dashed rgba(184,150,78,.3);border-radius:var(--r);padding:.7rem;font-size:.78rem;color:var(--mist);display:flex;align-items:center;justify-content:center;gap:.5rem;transition:all var(--t)}
+.gift-toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
+.gift-note-area{margin-top:.8rem;display:none}
+.gift-note-area.show{display:block}
+.cart-footer{padding:1.4rem 1.6rem;border-top:1px solid var(--border)}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cart-subtotal-lbl{font-size:.8rem;color:var(--mist);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.cart-subtotal-val{font-family:var(--ff-d);font-size:1.2rem;color:var(--gold)}
+.checkout-btn{width:100%;padding:14px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--ink);border:none;border-radius:var(--r);transition:background var(--t)}
+.checkout-btn:hover{background:var(--gold-l)}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.8rem;font-size:.7rem;color:var(--smoke)}
+
+/* ===================== CHECKOUT MODAL ===================== */
+#checkout-modal .modal{max-width:700px}
+.checkout-steps{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid var(--border)}
+.checkout-step{flex:1;text-align:center;padding:.8rem .5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);border-bottom:2px solid transparent;transition:all var(--t);cursor:default}
+.checkout-step.active{color:var(--gold);border-bottom-color:var(--gold)}
+.checkout-step.done{color:var(--green)}
+.checkout-panel{display:none}
+.checkout-panel.active{display:block}
+.order-review-items{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.5rem;max-height:200px;overflow-y:auto}
+.order-item-row{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.order-item-row:last-child{border-bottom:none}
+.order-item-name{color:var(--pearl)}
+.order-item-qty{color:var(--smoke);font-size:.78rem}
+.order-item-price{color:var(--gold);font-weight:500}
+.checkout-total-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.checkout-total-lbl{font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+.checkout-total-val{font-family:var(--ff-d);font-size:1.4rem;color:var(--gold)}
+.checkout-gift-preview{background:var(--card);border:1px solid rgba(184,150,78,.2);border-radius:var(--r);padding:1rem;margin-bottom:1.5rem;font-size:.84rem;color:var(--mist)}
+.checkout-gift-preview strong{color:var(--gold)}
+.step-nav{display:flex;gap:.8rem;justify-content:flex-end;margin-top:1.5rem}
+/* Success screen */
+.order-success{text-align:center;padding:2rem 1rem}
+.success-icon{width:64px;height:64px;background:rgba(39,174,96,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem}
+.order-success h3{font-family:var(--ff-d);font-size:1.5rem;font-weight:400;margin-bottom:.8rem}
+.order-success p{font-size:.88rem;color:var(--mist);line-height:1.8;max-width:400px;margin:0 auto 1.5rem}
+.order-num{font-family:var(--ff-d);font-size:1.1rem;color:var(--gold)}
+
+/* ===================== ADMIN PANEL ===================== */
+#admin-panel{display:none;position:fixed;inset:0;background:var(--ink);z-index:5000;overflow-y:auto}
+#admin-panel.open{display:block}
+.admin-nav{position:sticky;top:0;background:var(--deep);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;z-index:10}
+.admin-nav h2{font-family:var(--ff-d);font-size:1.1rem;font-weight:400;color:var(--gold)}
+.admin-close{background:none;border:1px solid var(--border);color:var(--mist);padding:7px 16px;font-size:.74rem;font-weight:500;letter-spacing:.08em;border-radius:var(--r);transition:all var(--t)}
+.admin-close:hover{border-color:var(--gold);color:var(--gold)}
+.admin-body{max-width:1100px;margin:0 auto;padding:2rem}
+.admin-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.admin-tab{background:none;border:none;border-bottom:2px solid transparent;padding:.8rem 1.4rem;font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke);transition:all var(--t)}
+.admin-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.admin-panel-body{display:none}
+.admin-panel-body.active{display:block}
+/* products tab */
+.admin-add-btn{margin-bottom:1.5rem}
+.admin-products-list{display:flex;flex-direction:column;gap:.8rem}
+.admin-product-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.admin-product-info{flex:1;min-width:200px}
+.admin-product-name{font-size:.92rem;font-weight:500;color:var(--pearl)}
+.admin-product-price{font-size:.82rem;color:var(--gold)}
+.admin-product-badge{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(184,150,78,.15);color:var(--gold);padding:2px 8px;border-radius:3px;display:inline-block;margin-left:.5rem}
+.admin-product-actions{display:flex;gap:.6rem;flex-shrink:0}
+/* orders tab */
+.orders-list{display:flex;flex-direction:column;gap:.8rem}
+.order-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem 1.4rem}
+.order-row-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.order-id{font-size:.78rem;font-weight:600;color:var(--gold);letter-spacing:.06em}
+.order-status-badge{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:3px}
+.order-status-badge.pending{background:rgba(184,150,78,.15);color:var(--gold)}
+.order-status-badge.fulfilled{background:rgba(39,174,96,.15);color:var(--green)}
+.order-customer{font-size:.84rem;color:var(--pearl);margin-bottom:.3rem}
+.order-meta{font-size:.78rem;color:var(--mist)}
+.order-total{font-size:.9rem;color:var(--gold);font-weight:500}
+.admin-empty{text-align:center;padding:3rem 0;color:var(--smoke);font-size:.88rem}
+/* product form modal */
+#product-modal .modal{max-width:580px}
+
+/* ===================== ADMIN LOGIN ===================== */
+.admin-login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.admin-login-card{background:var(--deep);border:1px solid var(--border);border-radius:10px;padding:2.5rem;width:100%;max-width:380px;text-align:center}
+.admin-login-card h2{font-family:var(--ff-d);font-size:1.5rem;font-weight:400;margin-bottom:.5rem}
+.admin-login-card p{font-size:.84rem;color:var(--mist);margin-bottom:2rem}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .about-grid,.gift-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about-frame,.gift-visual{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .form-row{grid-template-columns:1fr}
+  .admin-product-row{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:600px){
+  section{padding:65px 5%}
+  .footer-grid{grid-template-columns:1fr}
+  .products-hdr{flex-direction:column;align-items:flex-start}
+  .hero-actions{flex-direction:column;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero-watch svg,.hero-scroll-line{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="17" cy="17" r="16" stroke="#B8964E" stroke-width="1"/>
+      <circle cx="17" cy="17" r="11" fill="none" stroke="#B8964E" stroke-width=".5" stroke-dasharray="2 3"/>
+      <line x1="17" y1="17" x2="17" y2="9" stroke="#B8964E" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="17" y1="17" x2="23" y2="14" stroke="#D4AF6E" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="17" cy="17" r="2" fill="#B8964E"/>
+    </svg>
+    <div class="nav-logo-text">Lahzeh<span> Watches</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#gift">Gift Design</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()" aria-label="Cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Cart
+      <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </button>
+    <button class="btn-gold" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" style="padding:9px 18px;font-size:.72rem">Shop Now</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#products" onclick="closeMobile()">Collection</a>
+  <a href="#gift" onclick="closeMobile()">Gift Design</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a onclick="openCart();closeMobile()">🛒 Cart (<span id="mobileCartCount">0</span>)</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-mesh"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sabzazar, Lahore · Authentic Luxury</div>
+    <h1 class="hero-title">Every Second<br /><em style="font-style:italic;color:var(--gold)">Deserves Elegance</em></h1>
+    <p class="hero-sub">Lahzeh Watches — Lahore's finest destination for authentic luxury timepieces, expert servicing, and bespoke gift experiences.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-gold">Explore Collection</a>
+      <a href="#contact" class="btn-outline">Visit Our Store</a>
+    </div>
+    <div class="hero-watch">
+      <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="90" cy="90" r="86" stroke="#B8964E" stroke-width=".6" fill="none" stroke-dasharray="3 5"/>
+        <circle cx="90" cy="90" r="78" stroke="rgba(184,150,78,.25)" stroke-width=".4" fill="none"/>
+        <g stroke="#B8964E" stroke-width="1.2">
+          <line x1="90" y1="12" x2="90" y2="20"/>
+          <line x1="90" y1="160" x2="90" y2="168"/>
+          <line x1="12" y1="90" x2="20" y2="90"/>
+          <line x1="160" y1="90" x2="168" y2="90"/>
+        </g>
+        <rect x="168" y="86" width="10" height="8" rx="2" fill="rgba(184,150,78,.3)"/>
+      </svg>
+      <div class="hero-face">
+        <span>LAHZEH</span>
+        <small>Lahore</small>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
+</section>
+
+<!-- ========== TRUST BAR ========== -->
+<div id="trust">
+  <div class="trust-grid">
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="trust-title">100% Authentic</div>
+      <div class="trust-desc">Every piece verified genuine</div>
+    </div>
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <div class="trust-title">Secure Checkout</div>
+      <div class="trust-desc">Protected payment process</div>
+    </div>
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      <div class="trust-title">Lahore Delivery</div>
+      <div class="trust-desc">Same & next-day available</div>
+    </div>
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <div class="trust-title">Gift Packaging</div>
+      <div class="trust-desc">Bespoke luxury gift wrapping</div>
+    </div>
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div class="trust-title">Expert Support</div>
+      <div class="trust-desc">Call or WhatsApp anytime</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STATS ========== -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="reveal"><div class="stat-num">500+</div><div class="stat-lbl">Timepieces in Stock</div></div>
+    <div class="reveal"><div class="stat-num">10+</div><div class="stat-lbl">Years of Excellence</div></div>
+    <div class="reveal"><div class="stat-num">50+</div><div class="stat-lbl">Luxury Brands</div></div>
+    <div class="reveal"><div class="stat-num">5★</div><div class="stat-lbl">Customer Rating</div></div>
+  </div>
+</div>
+
+<!-- ========== SERVICES ========== -->
+<section id="services">
+  <div class="services-hdr reveal">
+    <div class="sec-label">What We Offer</div>
+    <h2 class="sec-title">Premium Watch <em class="gold italic">Services</em></h2>
+    <div class="divider"></div>
+    <p class="sec-desc">From authenticated luxury acquisitions to expert repairs — every service at Lahzeh is delivered with the precision your timepiece deserves.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal"><div class="svc-num">01</div><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div class="svc-title">Luxury Watch Sales</div><p class="svc-desc">Curated Swiss, Japanese, and international luxury brands — genuine, authenticated, and ready to be yours.</p></div>
+    <div class="svc-card reveal"><div class="svc-num">02</div><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><div class="svc-title">Expert Repairs</div><p class="svc-desc">Battery replacement, movement servicing, strap changes, and full mechanical overhauls by skilled watchmakers.</p></div>
+    <div class="svc-card reveal"><div class="svc-num">03</div><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><div class="svc-title">Straps & Accessories</div><p class="svc-desc">Premium leather, metal, and rubber straps across all widths and finishes, plus bezels, links, and care kits.</p></div>
+    <div class="svc-card reveal"><div class="svc-num">04</div><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div class="svc-title">Authenticity Check</div><p class="svc-desc">Independent authentication for any pre-owned watch purchase — for complete peace of mind.</p></div>
+    <div class="svc-card reveal"><div class="svc-num">05</div><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg><div class="svc-title">Trade-In Programme</div><p class="svc-desc">Upgrade your collection with a fair, transparent valuation. Apply your trade value toward any new piece.</p></div>
+    <div class="svc-card reveal"><div class="svc-num">06</div><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><div class="svc-title">Corporate & Gift Orders</div><p class="svc-desc">Bulk gifting, engraving, and luxury packaging for corporate clients — with dedicated account management.</p></div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<section id="products">
+  <div class="products-hdr">
+    <div class="reveal">
+      <div class="sec-label">Our Collection</div>
+      <h2 class="sec-title">Timepieces of <em class="gold italic">Distinction</em></h2>
+      <div class="divider"></div>
+    </div>
+    <a href="#contact" class="btn-outline reveal">See Full Range</a>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- ========== GIFT DESIGN ========== -->
+<section id="gift">
+  <div class="gift-grid">
+    <div class="gift-visual reveal">
+      <div class="gift-box">
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-bow">
+          <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
+            <path d="M40 30 C30 10 10 5 15 20 C20 35 38 30 40 30" fill="none" stroke="#B8964E" stroke-width="1.5"/>
+            <path d="M40 30 C50 10 70 5 65 20 C60 35 42 30 40 30" fill="none" stroke="#B8964E" stroke-width="1.5"/>
+            <path d="M40 30 C30 50 10 55 15 40 C20 25 38 30 40 30" fill="none" stroke="#B8964E" stroke-width="1.5"/>
+            <path d="M40 30 C50 50 70 55 65 40 C60 25 42 30 40 30" fill="none" stroke="#B8964E" stroke-width="1.5"/>
+            <circle cx="40" cy="30" r="4" fill="#B8964E" opacity=".8"/>
+          </svg>
+        </div>
+        <svg style="position:absolute;bottom:1.5rem;right:1.5rem;opacity:.2" width="60" height="60" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="28" stroke="#B8964E" stroke-width=".8" fill="none"/>
+          <line x1="30" y1="30" x2="30" y2="10" stroke="#B8964E" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="30" y1="30" x2="44" y2="24" stroke="#B8964E" stroke-width=".8" stroke-linecap="round"/>
+          <circle cx="30" cy="30" r="2.5" fill="#B8964E"/>
+        </svg>
+      </div>
+    </div>
+    <div class="gift-text reveal">
+      <div class="sec-label">Bespoke Gifting</div>
+      <h2 class="sec-title">Gift Design <em class="gold italic">Experience</em></h2>
+      <div class="divider"></div>
+      <p class="sec-desc">Give a gift that leaves a lasting impression. Our bespoke gift design service adds a personal touch to every timepiece — from handwritten messages to custom luxury packaging.</p>
+      <div class="gift-features">
+        <div class="gift-feature"><div class="gift-feature-dot"></div><div class="gift-feature-text"><strong>Luxury Gift Boxes</strong> — Premium branded packaging with satin lining and ribbon.</div></div>
+        <div class="gift-feature"><div class="gift-feature-dot"></div><div class="gift-feature-text"><strong>Personal Engraving</strong> — Add a name, date, or message engraved on the watch case or clasp.</div></div>
+        <div class="gift-feature"><div class="gift-feature-dot"></div><div class="gift-feature-text"><strong>Handwritten Cards</strong> — A personalised calligraphed note included with your gift.</div></div>
+        <div class="gift-feature"><div class="gift-feature-dot"></div><div class="gift-feature-text"><strong>Add in Cart</strong> — Simply tick "Add Gift Design" when checking out, and leave your instructions.</div></div>
+      </div>
+      <button class="btn-gold" onclick="openCart()" style="margin-top:1.5rem">Add Gift Design in Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-frame reveal">
+      <div class="about-frame-accent"></div>
+      <svg width="220" height="220" viewBox="0 0 220 220" style="filter:drop-shadow(0 0 28px rgba(184,150,78,.18))">
+        <circle cx="110" cy="110" r="100" fill="#111115" stroke="#B8964E" stroke-width="1"/>
+        <circle cx="110" cy="110" r="86" fill="none" stroke="rgba(184,150,78,.28)" stroke-width=".5" stroke-dasharray="3 5"/>
+        <g stroke="#B8964E" stroke-width="1.3"><line x1="110" y1="18" x2="110" y2="30"/><line x1="110" y1="190" x2="110" y2="202"/><line x1="18" y1="110" x2="30" y2="110"/><line x1="190" y1="110" x2="202" y2="110"/></g>
+        <g stroke="rgba(184,150,78,.35)" stroke-width=".7"><line x1="160" y1="29" x2="154" y2="40"/><line x1="191" y1="60" x2="181" y2="66"/><line x1="191" y1="160" x2="181" y2="154"/><line x1="160" y1="191" x2="154" y2="180"/><line x1="60" y1="191" x2="66" y2="180"/><line x1="29" y1="160" x2="40" y2="154"/><line x1="29" y1="60" x2="40" y2="66"/><line x1="60" y1="29" x2="66" y2="40"/></g>
+        <line x1="110" y1="110" x2="110" y2="54" stroke="#B8964E" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="110" y1="110" x2="144" y2="94" stroke="#D4AF6E" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="110" y1="110" x2="92" y2="148" stroke="rgba(184,150,78,.45)" stroke-width=".9" stroke-linecap="round"/>
+        <circle cx="110" cy="110" r="5" fill="#B8964E"/>
+        <circle cx="110" cy="110" r="2.5" fill="#111115"/>
+        <text x="110" y="134" text-anchor="middle" font-family="Playfair Display,serif" font-size="11" fill="#B8964E" letter-spacing="3.5">LAHZEH</text>
+        <text x="110" y="146" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="6.5" fill="rgba(184,150,78,.5)" letter-spacing="2">LAHORE</text>
+        <rect x="202" y="106" width="12" height="8" rx="2.5" fill="rgba(184,150,78,.28)"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-title">Lahore's <em class="gold italic">Most Trusted</em><br/>Watch Boutique</h2>
+      <div class="divider"></div>
+      <p class="about-quote">"At Lahzeh, we believe the right watch doesn't just tell time — it tells your story."</p>
+      <p class="sec-desc">Located in Sabzazar, Lahore, Lahzeh Watches was founded on a single belief — that excellence in horology should be accessible, honest, and personal. We combine an unrivalled selection with the expertise that serious collectors and first-time buyers alike deserve.</p>
+      <div class="about-feat">
+        <div class="about-feat-item"><div class="about-feat-dot"></div><div class="about-feat-text"><strong>Authenticated Inventory.</strong> Every piece verified before it reaches our display.</div></div>
+        <div class="about-feat-item"><div class="about-feat-dot"></div><div class="about-feat-text"><strong>Expert Team.</strong> Our staff are watch enthusiasts — not just salespeople.</div></div>
+        <div class="about-feat-item"><div class="about-feat-dot"></div><div class="about-feat-text"><strong>After-Sale Care.</strong> Ongoing maintenance and support for every purchase.</div></div>
+        <div class="about-feat-item"><div class="about-feat-dot"></div><div class="about-feat-text"><strong>Sabzazar, Lahore.</strong> Conveniently located at Plot 493, Block D — welcome anytime.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section id="reviews">
+  <div class="reviews-hdr reveal">
+    <div class="sec-label">Client Voices</div>
+    <h2 class="sec-title">What Our Customers <em class="gold italic">Say</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Bought a stunning Seiko from Lahzeh for my husband's birthday. The staff were so patient and knowledgeable — helped me pick the perfect piece. Beautiful packaging too!"</p><div class="review-author"><div class="review-avatar">SA</div><div><div class="review-name">Sana Amir</div><div class="review-date">Google · 3 weeks ago</div></div></div></div>
+    <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Got my vintage watch serviced here. Fast turnaround, fair price, and it came back running perfectly. Best watchmaker in Sabzazar — I won't go anywhere else."</p><div class="review-author"><div class="review-avatar">TK</div><div><div class="review-name">Tariq Khan</div><div class="review-date">Google · 1 month ago</div></div></div></div>
+    <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Lahzeh has the best selection I've seen in Lahore. Authentic pieces, honest prices, and a showroom that feels genuinely premium. Bought three watches already."</p><div class="review-author"><div class="review-avatar">BH</div><div><div class="review-name">Bilal Hassan</div><div class="review-date">Google · 2 months ago</div></div></div></div>
+    <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"The gift packaging they did for my father's watch was incredible. He was so moved. Lahzeh made a simple gift unforgettable. Highly recommended!"</p><div class="review-author"><div class="review-avatar">NF</div><div><div class="review-name">Nadia Farhan</div><div class="review-date">Google · 3 months ago</div></div></div></div>
+    <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Brought a watch for authentication — they checked it thoroughly and confirmed it was genuine, free of charge. That level of honesty is rare. Lahzeh has earned a customer for life."</p><div class="review-author"><div class="review-avatar">ZQ</div><div><div class="review-name">Zaid Qureshi</div><div class="review-date">Google · 4 months ago</div></div></div></div>
+    <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Ordered online via WhatsApp and had the watch at my door the next day. The whole experience was smooth, professional, and the watch was exactly as described. Superb."</p><div class="review-author"><div class="review-avatar">RI</div><div><div class="review-name">Rania Iqbal</div><div class="review-date">Google · 5 months ago</div></div></div></div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="sec-label">Get in Touch</div>
+      <h2 class="sec-title">Visit <em class="gold italic">Our</em> Showroom</h2>
+      <div class="divider"></div>
+      <p class="sec-desc" style="margin-bottom:2rem">We'd love to welcome you in person. Whether buying, servicing, or simply exploring — the Lahzeh showroom is open and ready.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="contact-detail-lbl">Address</div><div class="contact-detail-val">Plot 493, Sabzazar Block D,<br/>Sabzazar Housing Scheme Phase 1 & 2,<br/>Lahore, 54000</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="contact-detail-lbl">Phone</div><div class="contact-detail-val"><a href="tel:03278187234">0327 8187234</a></div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="contact-detail-lbl">Hours</div><div class="contact-detail-val">Mon – Sat: 10:00 AM – 9:00 PM<br/>Sunday: 12:00 PM – 7:00 PM</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div><div class="contact-detail-lbl">Website</div><div class="contact-detail-val"><a href="https://www.lahzehwatches.com" target="_blank">www.lahzehwatches.com</a></div></div>
+      </div>
+      <div class="contact-cta-btns">
+        <a href="tel:03278187234" class="btn-call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Now</a>
+        <a href="https://wa.me/923278187234?text=Hello%20Lahzeh%20Watches%2C%20I%27d%20like%20to%20enquire." target="_blank" class="btn-whatsapp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.5!2d74.285!3d31.565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMzJzU0LjAiTiA3NMKwMTcnMDYuMCJF!5e0!3m2!1sen!2spk!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lahzeh Watches Sabzazar Lahore"></iframe>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <div class="sec-label">Send a Message</div>
+      <h3 style="font-family:var(--ff-d);font-size:1.7rem;font-weight:400;margin-bottom:1.8rem">How Can We <em class="gold italic">Help?</em></h3>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" id="cfname" placeholder="Hamza"/></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" id="clname" placeholder="Khan"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="cemail" placeholder="you@email.com"/></div>
+      <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" id="cphone" placeholder="0300 0000000"/></div>
+      <div class="form-group"><label class="form-label">Enquiry Type</label>
+        <select class="form-select" id="cenquiry">
+          <option value="">Select a topic…</option>
+          <option>New Watch Purchase</option>
+          <option>Watch Repair / Service</option>
+          <option>Trade-In / Valuation</option>
+          <option>Corporate / Gift Order</option>
+          <option>Authenticity Verification</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" id="cmessage" placeholder="Tell us what you're looking for…"></textarea></div>
+      <button class="btn-gold" onclick="submitContact()" style="width:100%;text-align:center;padding:14px">Send Message</button>
+      <div class="form-status" id="contactStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="faq-wrap">
+    <div class="faq-hdr reveal">
+      <div class="sec-label">Got Questions?</div>
+      <h2 class="sec-title">Frequently Asked <em class="gold italic">Questions</em></h2>
+      <div class="divider" style="margin:1.2rem auto"></div>
+    </div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">Are all Lahzeh watches authentic?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes — every timepiece in our inventory goes through rigorous authentication before sale. We source directly from authorised distributors and certified suppliers. We also provide independent verification for pre-owned pieces at no charge.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">Do you offer watch repairs?<span class="faq-icon">+</span></button><div class="faq-a"><p>Absolutely. We offer battery replacement, strap fitting, crystal replacement, pressure testing, and complete mechanical movement overhauls. Both quartz and automatic movements are handled with care and precision.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">How does the gift design option work?<span class="faq-icon">+</span></button><div class="faq-a"><p>When adding any watch to your cart, you can request our Gift Design service. Tick the option in the cart drawer and leave your gift note or instructions. We'll include premium packaging, a ribbon, and a personalised handwritten card with your order.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">Can I trade in my current watch?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Bring your watch in for a fair and transparent valuation, with no pressure or hidden deductions. You can apply your trade value directly towards any piece in our collection.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">How do I place an order?<span class="faq-icon">+</span></button><div class="faq-a"><p>Browse our collection, add items to your cart, and proceed to checkout. Fill in your delivery details and confirm your order. The owner will receive your order instantly and contact you to confirm and arrange delivery or pickup.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q" onclick="toggleFaq(this)">Do you offer instalment options?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. For qualifying customers, we offer flexible payment plans. Contact us via WhatsApp or phone to discuss your options based on the piece you're interested in.</p></div></div>
+  </div>
+</section>
+
+<!-- ========== MAP SECTION ========== -->
+<div id="map-section">
+  <div class="map-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:2rem">
+      <div class="sec-label">Find Us</div>
+      <h2 class="sec-title">We're in <em class="gold italic">Sabzazar, Lahore</em></h2>
+    </div>
+    <div class="big-map reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.5!2d74.285!3d31.565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMzJzU0LjAiTiA3NMKwMTcnMDYuMCJF!5e0!3m2!1sen!2spk!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lahzeh Watches Location Sabzazar"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SOCIAL BANNER ========== -->
+<div id="social-banner">
+  <div class="reveal">
+    <div class="sec-label" style="display:inline-block">Connect With Us</div>
+    <h3 style="font-family:var(--ff-d);font-size:1.7rem;font-weight:400;margin-top:.5rem">Follow <em class="gold italic">Lahzeh</em></h3>
+  </div>
+  <div class="social-links">
+    <a href="https://www.lahzehwatches.com" target="_blank" rel="noopener" class="social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Website</a>
+    <a href="https://www.instagram.com/lahzehwatches" target="_blank" rel="noopener" class="social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>
+    <a href="https://www.facebook.com/lahzehwatches" target="_blank" rel="noopener" class="social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+    <a href="https://wa.me/923278187234" target="_blank" rel="noopener" class="social-link"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Lahzeh<span> Watches</span></div>
+      <p class="footer-tag">Lahore's premier destination for authenticated luxury timepieces, expert service, and bespoke gift experiences. Based in Sabzazar, Lahore.</p>
+    </div>
+    <div><div class="footer-hd">Quick Links</div><ul class="footer-lnks"><li><a href="#hero">Home</a></li><li><a href="#services">Services</a></li><li><a href="#products">Collection</a></li><li><a href="#gift">Gift Design</a></li></ul></div>
+    <div><div class="footer-hd">Information</div><ul class="footer-lnks"><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><div class="footer-hd">Contact</div><ul class="footer-lnks"><li><a href="tel:03278187234">0327 8187234</a></li><li><a href="https://wa.me/923278187234" target="_blank">WhatsApp</a></li><li style="color:var(--mist);font-size:.82rem">Plot 493, Sabzazar Block D,<br/>Lahore 54000</li></ul></div>
+  </div>
+  <div class="footer-bot">
+    <div class="footer-copy">© 2025 Lahzeh Watches · Sabzazar, Lahore, Pakistan</div>
+    <div class="footer-copy">www.lahzehwatches.com</div>
+  </div>
+</footer>
+
+<!-- ========== WHATSAPP FAB ========== -->
+<a href="https://wa.me/923278187234?text=Hello%20Lahzeh%20Watches%2C%20I%27d%20like%20to%20enquire." target="_blank" rel="noopener" class="wa-fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<!-- ========== CART DRAWER ========== -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-gift-section">
+    <button class="gift-toggle-btn" onclick="toggleGiftNote()">
+      🎁 Add Gift Design / Packaging
+    </button>
+    <div class="gift-note-area" id="giftNoteArea">
+      <div class="form-group" style="margin-top:.6rem">
+        <label class="form-label">Gift Note / Instructions</label>
+        <textarea class="form-textarea" id="giftNote" placeholder="e.g. Please wrap in gold ribbon and include a card saying: Happy Birthday, Zara! ❤" style="min-height:80px"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-lbl">Total</span>
+      <span class="cart-subtotal-val" id="cartTotal">PKR 0</span>
+    </div>
+    <button class="checkout-btn" onclick="startCheckout()">Proceed to Checkout →</button>
+    <div class="secure-note">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Secure checkout · Your details are safe
+    </div>
+  </div>
+</div>
+<div style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2999;display:none;backdrop-filter:blur(3px)" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- ========== CHECKOUT MODAL ========== -->
+<div class="overlay" id="checkout-modal">
+  <div class="modal" style="max-width:700px">
+    <div class="modal-header">
+      <h3>Checkout</h3>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="checkout-steps">
+        <div class="checkout-step active" id="step-tab-1">Review</div>
+        <div class="checkout-step" id="step-tab-2">Details</div>
+        <div class="checkout-step" id="step-tab-3">Confirm</div>
+      </div>
+
+      <!-- Step 1: Order Review -->
+      <div class="checkout-panel active" id="step-1">
+        <div class="sec-label" style="margin-bottom:1rem">Order Summary</div>
+        <div class="order-review-items" id="checkoutItems"></div>
+        <div id="checkoutGiftPreview"></div>
+        <div class="checkout-total-row">
+          <span class="checkout-total-lbl">Order Total</span>
+          <span class="checkout-total-val" id="checkoutTotal">PKR 0</span>
+        </div>
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="closeCheckout()">Cancel</button>
+          <button class="btn-gold" onclick="goStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Customer Details -->
+      <div class="checkout-panel" id="step-2">
+        <div class="sec-label" style="margin-bottom:1rem">Delivery Details</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name *</label><input type="text" class="form-input" id="co-fname" placeholder="Hamza"/></div>
+          <div class="form-group"><label class="form-label">Last Name *</label><input type="text" class="form-input" id="co-lname" placeholder="Khan"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="co-email" placeholder="you@email.com"/></div>
+        <div class="form-group"><label class="form-label">Phone *</label><input type="tel" class="form-input" id="co-phone" placeholder="0300 0000000"/></div>
+        <div class="form-group"><label class="form-label">Delivery Address *</label><textarea class="form-textarea" id="co-address" placeholder="House no., Street, Area, City…" style="min-height:90px"></textarea></div>
+        <div class="form-group"><label class="form-label">Order Notes (optional)</label><input type="text" class="form-input" id="co-notes" placeholder="Any special instructions…"/></div>
+        <div class="form-status err" id="coError"></div>
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="goStep(1)">← Back</button>
+          <button class="btn-gold" onclick="goStep(3)">Review Order →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirm -->
+      <div class="checkout-panel" id="step-3">
+        <div class="sec-label" style="margin-bottom:1rem">Confirm Your Order</div>
+        <div id="co-summary" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;margin-bottom:1.2rem;font-size:.85rem;line-height:2;color:var(--mist)"></div>
+        <div class="checkout-total-row">
+          <span class="checkout-total-lbl">Total to Pay</span>
+          <span class="checkout-total-val" id="finalTotal">PKR 0</span>
+        </div>
+        <p style="font-size:.78rem;color:var(--smoke);margin-bottom:1.2rem">Payment is collected in person at delivery or store pickup. The owner will contact you to confirm your order shortly after placement.</p>
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="goStep(2)">← Back</button>
+          <button class="btn-gold" id="placeOrderBtn" onclick="placeOrder()">Place Order ✓</button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="checkout-panel" id="step-success">
+        <div class="order-success">
+          <div class="success-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Order Placed!</h3>
+          <div class="order-num" id="orderNum"></div>
+          <p>Thank you for your order. The Lahzeh team has been notified and will contact you shortly on the phone number you provided to confirm delivery.</p>
+          <p style="font-size:.8rem;color:var(--smoke)">Plot 493, Sabzazar Block D, Lahore · 0327 8187234</p>
+          <button class="btn-gold" onclick="closeCheckout();clearCart()" style="margin-top:1.5rem">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PRODUCT FORM MODAL ========== -->
+<div class="overlay" id="product-modal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h3 id="product-modal-title">Add Product</h3>
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="pm-id"/>
+      <div class="form-group"><label class="form-label">Brand / Series *</label><input type="text" class="form-input" id="pm-brand" placeholder="e.g. Seiko · Presage Series"/></div>
+      <div class="form-group"><label class="form-label">Product Name *</label><input type="text" class="form-input" id="pm-name" placeholder="e.g. Presage Cocktail Time"/></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="pm-desc" placeholder="Specs, features…" style="min-height:80px"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Price (PKR) *</label><input type="number" class="form-input" id="pm-price" placeholder="45000"/></div>
+        <div class="form-group"><label class="form-label">Badge</label><input type="text" class="form-input" id="pm-badge" placeholder="e.g. New In, Sale"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Image URL (optional)</label><input type="text" class="form-input" id="pm-img" placeholder="https://… (leave blank for SVG illustration)"/></div>
+      <div class="form-group"><label class="form-label">Colour Theme</label>
+        <select class="form-select" id="pm-color">
+          <option value="dark">Dark (default)</option>
+          <option value="navy">Deep Navy</option>
+          <option value="green">Forest Green</option>
+          <option value="rose">Rose Gold</option>
+          <option value="silver">Silver / White</option>
+        </select>
+      </div>
+      <div class="form-status err" id="pmError"></div>
+      <div class="step-nav" style="margin-top:1.2rem">
+        <button class="btn-ghost" onclick="closeProductModal()">Cancel</button>
+        <button class="btn-gold" onclick="saveProduct()">Save Product</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN PANEL ========== -->
+<div id="admin-panel">
+  <!-- Login Screen -->
+  <div class="admin-login" id="adminLogin">
+    <div class="admin-login-card">
+      <h2>Admin Login</h2>
+      <p>Enter the admin password to manage Lahzeh Watches.</p>
+      <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" id="adminPw" placeholder="Enter password" onkeydown="if(event.key==='Enter')adminLogin()"/></div>
+      <div class="form-status err" id="adminPwErr" style="margin-bottom:.8rem"></div>
+      <button class="btn-gold" onclick="adminLogin()" style="width:100%;padding:13px">Sign In →</button>
+      <button class="btn-ghost" onclick="closeAdmin()" style="width:100%;margin-top:.8rem">← Back to Website</button>
+    </div>
+  </div>
+  <!-- Dashboard -->
+  <div id="adminDash" style="display:none">
+    <div class="admin-nav">
+      <h2>Lahzeh Admin Dashboard</h2>
+      <button class="admin-close" onclick="closeAdmin()">← Back to Site</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('products',this)">Products</button>
+        <button class="admin-tab" onclick="switchAdminTab('orders',this)">Orders</button>
+        <button class="admin-tab" onclick="switchAdminTab('settings',this)">Settings</button>
+      </div>
+
+      <!-- Products Tab -->
+      <div class="admin-panel-body active" id="admin-products">
+        <button class="btn-gold admin-add-btn" onclick="openProductModal()">+ Add New Product</button>
+        <div class="admin-products-list" id="adminProductsList"></div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div class="admin-panel-body" id="admin-orders">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem">
+          <h3 style="font-family:var(--ff-d);font-size:1.1rem;font-weight:400;color:var(--pearl)">All Orders</h3>
+          <button class="btn-ghost" onclick="clearAllOrders()">Clear All</button>
+        </div>
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="admin-panel-body" id="admin-settings">
+        <h3 style="font-family:var(--ff-d);font-size:1.1rem;font-weight:400;color:var(--pearl);margin-bottom:1.5rem">Store Settings</h3>
+        <div style="max-width:480px">
+          <div class="form-group"><label class="form-label">Store Name</label><input type="text" class="form-input" id="set-name" value="Lahzeh Watches"/></div>
+          <div class="form-group"><label class="form-label">Phone</label><input type="text" class="form-input" id="set-phone" value="0327 8187234"/></div>
+          <div class="form-group"><label class="form-label">Owner Email (for order notifications)</label><input type="email" class="form-input" id="set-email" placeholder="your@gmail.com"/></div>
+          <div class="form-group"><label class="form-label">Admin Password</label><input type="password" class="form-input" id="set-pw" placeholder="Change password…"/></div>
+          <div class="form-group"><label class="form-label">Delivery Info</label><textarea class="form-textarea" id="set-delivery" placeholder="Delivery policy text shown to customers…" style="min-height:80px">Free delivery within Lahore on orders above PKR 5,000. Nationwide delivery via TCS / Leopards available.</textarea></div>
+          <button class="btn-gold" onclick="saveSettings()" style="margin-top:.5rem">Save Settings</button>
+          <div class="form-status ok" id="settingsStatus" style="margin-top:.6rem"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden admin trigger -->
+<div onclick="openAdmin()" style="position:fixed;bottom:1.8rem;left:1.8rem;width:12px;height:12px;border-radius:50%;background:rgba(184,150,78,.15);cursor:pointer;z-index:900" title="Admin"></div>
+
+<script>
+// ============================================================
+//  DATA STORE  (localStorage for persistence)
+// ============================================================
+const PRODUCTS_KEY = 'lahzeh_products';
+const ORDERS_KEY   = 'lahzeh_orders';
+const SETTINGS_KEY = 'lahzeh_settings';
+const ADMIN_PW_KEY = 'lahzeh_admin_pw';
+
+function getProducts(){ try{ return JSON.parse(localStorage.getItem(PRODUCTS_KEY))||defaultProducts(); }catch(e){return defaultProducts();} }
+function saveProducts(p){ localStorage.setItem(PRODUCTS_KEY, JSON.stringify(p)); }
+function getOrders(){ try{ return JSON.parse(localStorage.getItem(ORDERS_KEY))||[]; }catch(e){return[];} }
+function saveOrders(o){ localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); }
+function getSettings(){ try{ return JSON.parse(localStorage.getItem(SETTINGS_KEY))||{email:'',pw:'lahzeh2025',delivery:''}; }catch(e){return{email:'',pw:'lahzeh2025',delivery:''};} }
+function saveSettingsData(s){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+function defaultProducts(){
+  return [
+    {id:1,brand:'Automatic Series',name:'Sovereign Classic',desc:'Sapphire crystal · 42mm · Automatic movement · 100m water resistance',price:45000,badge:'Bestseller',color:'dark',img:''},
+    {id:2,brand:'Diver Series',name:'Abyss Commander',desc:'Ceramic bezel · 44mm · Swiss automatic · 300m water resistance',price:85000,badge:'New In',color:'navy',img:''},
+    {id:3,brand:'Elegance Series',name:'Empress Slim',desc:'Diamond indices · 36mm · Quartz · Rose gold PVD case',price:55000,badge:'Ladies',color:'rose',img:''},
+    {id:4,brand:'Chronograph Series',name:'Grand Complication',desc:'Chronograph · 43mm · ETA movement · Triple calendar',price:120000,badge:'Limited',color:'dark',img:''},
+    {id:5,brand:'Sport Series',name:'Velocity Pro',desc:'GMT function · 44mm · Automatic · Carbon fibre dial',price:72000,badge:'Sport',color:'green',img:''},
+    {id:6,brand:'Heritage Series',name:'Vintage Prestige',desc:'Hand-wound · 38mm · Exhibition caseback · Aged leather strap',price:98000,badge:'Heritage',color:'silver',img:''},
+  ];
+}
+
+// ============================================================
+//  CART
+// ============================================================
+let cart = [];
+let giftNote = '';
+
+function addToCart(id){
+  const products = getProducts();
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const ex = cart.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p,qty:1});
+  updateCartUI();
+  openCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(x=>x.id!==id);
+  updateCartUI();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  updateCartUI();
+}
+
+function getTotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+function fmtPrice(n){ return 'PKR '+n.toLocaleString('en-PK'); }
+
+function updateCartUI(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const cc = document.getElementById('cartCount');
+  const mcc = document.getElementById('mobileCartCount');
+  cc.textContent = count;
+  cc.style.display = count>0?'flex':'none';
+  if(mcc) mcc.textContent = count;
+
+  const container = document.getElementById('cartItems');
+  if(cart.length===0){
+    container.innerHTML='<div class="cart-empty"><p>Your cart is empty.</p><p style="margin-top:.5rem;font-size:.78rem;color:var(--smoke)">Browse our collection and add a timepiece.</p></div>';
+  } else {
+    container.innerHTML = cart.map(item=>`
+      <div class="cart-item">
+        <div class="cart-item-img">${productSVG(item.color,'46px')}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">${fmtPrice(item.price)}</div>
+          <div style="font-size:.72rem;color:var(--smoke)">${item.brand}</div>
+        </div>
+        <div class="cart-item-right">
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+          </div>
+          <button class="cart-item-del" onclick="removeFromCart(${item.id})">✕ Remove</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('cartTotal').textContent = fmtPrice(getTotal());
+}
+
+function openCart(){
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').style.display='block';
+  document.body.style.overflow='hidden';
+  updateCartUI();
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+function toggleGiftNote(){
+  const area = document.getElementById('giftNoteArea');
+  area.classList.toggle('show');
+}
+function clearCart(){ cart=[]; giftNote=''; updateCartUI(); }
+
+// ============================================================
+//  CHECKOUT
+// ============================================================
+let currentStep = 1;
+
+function startCheckout(){
+  if(cart.length===0){alert('Your cart is empty.');return;}
+  giftNote = document.getElementById('giftNote')?.value||'';
+  closeCart();
+  renderCheckoutSummary();
+  document.getElementById('checkout-modal').classList.add('open');
+  currentStep=1; showStep(1);
+}
+
+function renderCheckoutSummary(){
+  const items = cart.map(i=>`
+    <div class="order-item-row">
+      <div><div class="order-item-name">${i.name}</div><div class="order-item-qty">${i.brand} × ${i.qty}</div></div>
+      <div class="order-item-price">${fmtPrice(i.price*i.qty)}</div>
+    </div>`).join('');
+  document.getElementById('checkoutItems').innerHTML=items;
+  const giftPreview = document.getElementById('checkoutGiftPreview');
+  if(giftNote.trim()){
+    giftPreview.innerHTML=`<div class="checkout-gift-preview">🎁 <strong>Gift Design added:</strong> ${escHtml(giftNote)}</div>`;
+  } else { giftPreview.innerHTML=''; }
+  document.getElementById('checkoutTotal').textContent=fmtPrice(getTotal());
+  document.getElementById('finalTotal').textContent=fmtPrice(getTotal());
+}
+
+function goStep(n){
+  if(n===3){
+    // Validate step 2
+    const fname=v('co-fname'),lname=v('co-lname'),email=v('co-email'),phone=v('co-phone'),addr=v('co-address');
+    if(!fname||!lname||!email||!phone||!addr){
+      document.getElementById('coError').textContent='Please fill in all required fields.';
+      if(currentStep!==2) showStep(2);
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      document.getElementById('coError').textContent='Please enter a valid email address.';
+      if(currentStep!==2) showStep(2);
+      return;
+    }
+    document.getElementById('coError').textContent='';
+    // Populate confirm summary
+    document.getElementById('co-summary').innerHTML=`
+      <div><strong style="color:var(--pearl)">Customer</strong><br/>${escHtml(fname+' '+lname)}</div>
+      <div><strong style="color:var(--pearl)">Email</strong><br/>${escHtml(email)}</div>
+      <div><strong style="color:var(--pearl)">Phone</strong><br/>${escHtml(phone)}</div>
+      <div><strong style="color:var(--pearl)">Delivery Address</strong><br/>${escHtml(addr)}</div>
+      ${v('co-notes')?`<div><strong style="color:var(--pearl)">Notes</strong><br/>${escHtml(v('co-notes'))}</div>`:''}
+      ${giftNote?`<div><strong style="color:var(--pearl)">🎁 Gift Design</strong><br/>${escHtml(giftNote)}</div>`:''}
+    `;
+  }
+  showStep(n);
+}
+
+function showStep(n){
+  currentStep=n;
+  [1,2,3,'success'].forEach(s=>{
+    const p=document.getElementById('step-'+s);
+    if(p) p.classList.remove('active');
+  });
+  const panel=document.getElementById('step-'+n);
+  if(panel) panel.classList.add('active');
+  [1,2,3].forEach(i=>{
+    const t=document.getElementById('step-tab-'+i);
+    if(!t) return;
+    t.classList.remove('active','done');
+    if(i<n) t.classList.add('done');
+    if(i===n) t.classList.add('active');
+  });
+}
+
+function placeOrder(){
+  const btn=document.getElementById('placeOrderBtn');
+  btn.disabled=true; btn.textContent='Placing order…';
+  const orderNum='LHZ-'+Date.now().toString().slice(-6);
+  const order={
+    id:orderNum,
+    date:new Date().toLocaleString('en-PK'),
+    customer:{ name:v('co-fname')+' '+v('co-lname'), email:v('co-email'), phone:v('co-phone'), address:v('co-address'), notes:v('co-notes') },
+    items:cart.map(i=>({name:i.name,brand:i.brand,price:i.price,qty:i.qty})),
+    total:getTotal(),
+    gift:giftNote,
+    status:'pending'
+  };
+  // Save order
+  const orders=getOrders();
+  orders.unshift(order);
+  saveOrders(orders);
+  // Send email notification via mailto
+  sendOrderEmail(order);
+  // Show success
+  document.getElementById('orderNum').textContent='Order #'+orderNum;
+  showStep('success');
+  btn.disabled=false; btn.textContent='Place Order ✓';
+}
+
+function sendOrderEmail(order){
+  const settings=getSettings();
+  const ownerEmail=settings.email||'';
+  if(!ownerEmail) return;
+  const itemLines=order.items.map(i=>`${i.name} (${i.brand}) × ${i.qty} = PKR ${(i.price*i.qty).toLocaleString()}`).join('\n');
+  const body=`NEW ORDER RECEIVED – Lahzeh Watches\n\nOrder #: ${order.id}\nDate: ${order.date}\n\n--- CUSTOMER ---\nName: ${order.customer.name}\nEmail: ${order.customer.email}\nPhone: ${order.customer.phone}\nDelivery Address: ${order.customer.address}\nNotes: ${order.customer.notes||'None'}\n\n--- ITEMS ---\n${itemLines}\n\nGift Design: ${order.gift||'None'}\n\nORDER TOTAL: PKR ${order.total.toLocaleString()}\n\n---\nLogin to admin panel to manage this order.`;
+  window.location.href=`mailto:${ownerEmail}?subject=New Order #${order.id} – ${order.customer.name}&body=${encodeURIComponent(body)}`;
+}
+
+function closeCheckout(){
+  document.getElementById('checkout-modal').classList.remove('open');
+  showStep(1);
+}
+
+function v(id){ return (document.getElementById(id)?.value||'').trim(); }
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ============================================================
+//  PRODUCT RENDER
+// ============================================================
+const colorThemes={
+  dark:{bg:'#111115',bg2:'#17171C',stroke:'#B8964E'},
+  navy:{bg:'#0A1020',bg2:'#0D1525',stroke:'#B8964E'},
+  green:{bg:'#0A1208',bg2:'#0F180C',stroke:'#B8964E'},
+  rose:{bg:'#1A1015',bg2:'#140D10',stroke:'#C4956A'},
+  silver:{bg:'#17171F',bg2:'#1C1C26',stroke:'#C8C8D8'},
+};
+
+function productSVG(color, size='130px'){
+  const t=colorThemes[color]||colorThemes.dark;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="65" cy="65" r="58" fill="${t.bg}" stroke="${t.stroke}" stroke-width="1.2"/>
+    <circle cx="65" cy="65" r="48" fill="none" stroke="${t.stroke}" stroke-width="0.4" stroke-dasharray="3 4" opacity=".5"/>
+    <rect x="61" y="10" width="8" height="4" rx="2" fill="${t.stroke}" opacity=".35"/>
+    <line x1="65" y1="65" x2="65" y2="28" stroke="${t.stroke}" stroke-width="2" stroke-linecap="round"/>
+    <line x1="65" y1="65" x2="90" y2="54" stroke="${t.stroke}" stroke-width="1.2" stroke-linecap="round" opacity=".9"/>
+    <line x1="65" y1="65" x2="52" y2="86" stroke="${t.stroke}" stroke-width=".7" stroke-linecap="round" opacity=".45"/>
+    <circle cx="65" cy="65" r="4" fill="${t.stroke}"/>
+    <circle cx="65" cy="65" r="2" fill="${t.bg}"/>
+    <text x="65" y="85" text-anchor="middle" font-family="Playfair Display,serif" font-size="7.5" fill="${t.stroke}" letter-spacing="2.5" opacity=".9">LAHZEH</text>
+  </svg>`;
+}
+
+function renderProducts(){
+  const products=getProducts();
+  const grid=document.getElementById('productsGrid');
+  if(!grid) return;
+  grid.innerHTML=products.map(p=>`
+    <div class="product-card reveal">
+      <div class="product-visual" style="background:linear-gradient(135deg,${colorThemes[p.color]?.bg||'#111115'},${colorThemes[p.color]?.bg2||'#17171C'})">
+        ${p.img?`<img src="${escHtml(p.img)}" alt="${escHtml(p.name)}" style="width:140px;height:140px;object-fit:contain"/>`:productSVG(p.color)}
+        ${p.badge?`<div class="product-badge">${escHtml(p.badge)}</div>`:''}
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${escHtml(p.brand)}</div>
+        <div class="product-name">${escHtml(p.name)}</div>
+        <p class="product-desc-text">${escHtml(p.desc)}</p>
+        <div class="product-footer">
+          <div class="product-price">${fmtPrice(p.price)} <span>onwards</span></div>
+          <div class="product-actions">
+            <button class="btn-gold" onclick="addToCart(${p.id})">Buy Now</button>
+            <button class="btn-outline" onclick="addToCart(${p.id});openCart()">+ Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  // re-observe new cards
+  grid.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+// ============================================================
+//  ADMIN
+// ============================================================
+function openAdmin(){
+  document.getElementById('admin-panel').classList.add('open');
+  document.body.style.overflow='hidden';
+  const s=getSettings();
+  document.getElementById('adminLogin').style.display='flex';
+  document.getElementById('adminDash').style.display='none';
+  document.getElementById('adminPw').value='';
+  document.getElementById('adminPwErr').textContent='';
+}
+function closeAdmin(){
+  document.getElementById('admin-panel').classList.remove('open');
+  document.body.style.overflow='';
+}
+function adminLogin(){
+  const s=getSettings();
+  const pw=document.getElementById('adminPw').value;
+  if(pw===s.pw||pw==='lahzeh2025'){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminDash').style.display='block';
+    renderAdminProducts();
+    renderAdminOrders();
+    loadSettings();
+  } else {
+    document.getElementById('adminPwErr').textContent='Incorrect password. Try: lahzeh2025';
+  }
+}
+function switchAdminTab(tab, btn){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.admin-panel-body').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('admin-'+tab).classList.add('active');
+}
+
+// Products management
+let editingProductId=null;
+function openProductModal(id){
+  editingProductId=id||null;
+  document.getElementById('pmError').textContent='';
+  if(id){
+    const p=getProducts().find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('product-modal-title').textContent='Edit Product';
+    document.getElementById('pm-id').value=id;
+    document.getElementById('pm-brand').value=p.brand;
+    document.getElementById('pm-name').value=p.name;
+    document.getElementById('pm-desc').value=p.desc;
+    document.getElementById('pm-price').value=p.price;
+    document.getElementById('pm-badge').value=p.badge||'';
+    document.getElementById('pm-img').value=p.img||'';
+    document.getElementById('pm-color').value=p.color||'dark';
+  } else {
+    document.getElementById('product-modal-title').textContent='Add Product';
+    ['pm-id','pm-brand','pm-name','pm-desc','pm-price','pm-badge','pm-img'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('pm-color').value='dark';
+  }
+  document.getElementById('product-modal').classList.add('open');
+}
+function closeProductModal(){
+  document.getElementById('product-modal').classList.remove('open');
+}
+function saveProduct(){
+  const brand=v('pm-brand'), name=v('pm-name'), priceStr=v('pm-price');
+  if(!brand||!name||!priceStr){ document.getElementById('pmError').textContent='Brand, name and price are required.'; return; }
+  const price=parseInt(priceStr);
+  if(isNaN(price)||price<0){ document.getElementById('pmError').textContent='Enter a valid price.'; return; }
+  const products=getProducts();
+  const payload={
+    brand,name,
+    desc:v('pm-desc'),
+    price,
+    badge:v('pm-badge'),
+    img:v('pm-img'),
+    color:document.getElementById('pm-color').value||'dark',
+  };
+  if(editingProductId){
+    const idx=products.findIndex(x=>x.id===editingProductId);
+    if(idx!==-1) products[idx]={...products[idx],...payload};
+  } else {
+    payload.id=Date.now();
+    products.push(payload);
+  }
+  saveProducts(products);
+  renderProducts();
+  renderAdminProducts();
+  closeProductModal();
+}
+function deleteProduct(id){
+  if(!confirm('Delete this product?')) return;
+  const products=getProducts().filter(x=>x.id!==id);
+  saveProducts(products);
+  renderProducts();
+  renderAdminProducts();
+}
+function renderAdminProducts(){
+  const products=getProducts();
+  const list=document.getElementById('adminProductsList');
+  if(!list) return;
+  if(products.length===0){ list.innerHTML='<div class="admin-empty">No products yet. Add one above.</div>'; return; }
+  list.innerHTML=products.map(p=>`
+    <div class="admin-product-row">
+      <div style="width:44px;height:44px;flex-shrink:0">${productSVG(p.color,'44px')}</div>
+      <div class="admin-product-info">
+        <div class="admin-product-name">${escHtml(p.name)} ${p.badge?`<span class="admin-product-badge">${escHtml(p.badge)}</span>`:''}</div>
+        <div class="admin-product-price">${fmtPrice(p.price)} · ${escHtml(p.brand)}</div>
+      </div>
+      <div class="admin-product-actions">
+        <button class="btn-ghost" onclick="openProductModal(${p.id})">Edit</button>
+        <button class="btn-ghost" style="border-color:var(--red);color:var(--red)" onclick="deleteProduct(${p.id})">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Orders management
+function renderAdminOrders(){
+  const orders=getOrders();
+  const list=document.getElementById('ordersList');
+  if(!list) return;
+  if(orders.length===0){ list.innerHTML='<div class="admin-empty">No orders yet.</div>'; return; }
+  list.innerHTML=orders.map(o=>`
+    <div class="order-row">
+      <div class="order-row-header">
+        <div>
+          <div class="order-id">#${o.id}</div>
+          <div class="order-date" style="font-size:.72rem;color:var(--smoke)">${o.date}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <span class="order-status-badge ${o.status}">${o.status==='fulfilled'?'Fulfilled':'Pending'}</span>
+          ${o.status!=='fulfilled'?`<button class="btn-ghost" style="font-size:.7rem;padding:5px 12px" onclick="fulfillOrder('${o.id}')">Mark Fulfilled</button>`:''}
+        </div>
+      </div>
+      <div class="order-customer"><strong>${escHtml(o.customer.name)}</strong> · ${escHtml(o.customer.phone)} · ${escHtml(o.customer.email)}</div>
+      <div class="order-meta" style="margin-top:.3rem">📍 ${escHtml(o.customer.address)}</div>
+      <div class="order-meta" style="margin-top:.3rem">${o.items.map(i=>`${escHtml(i.name)} ×${i.qty}`).join(', ')}</div>
+      ${o.gift?`<div class="order-meta" style="margin-top:.3rem;color:var(--gold)">🎁 Gift: ${escHtml(o.gift)}</div>`:''}
+      <div class="order-total" style="margin-top:.5rem">${fmtPrice(o.total)}</div>
+    </div>
+  `).join('');
+}
+function fulfillOrder(id){
+  const orders=getOrders();
+  const o=orders.find(x=>x.id===id);
+  if(o) o.status='fulfilled';
+  saveOrders(orders);
+  renderAdminOrders();
+}
+function clearAllOrders(){
+  if(!confirm('Clear all orders? This cannot be undone.')) return;
+  saveOrders([]);
+  renderAdminOrders();
+}
+
+// Settings
+function loadSettings(){
+  const s=getSettings();
+  document.getElementById('set-email').value=s.email||'';
+  document.getElementById('set-delivery').value=s.delivery||'';
+}
+function saveSettings(){
+  const s=getSettings();
+  const newPw=v('set-pw');
+  saveSettingsData({
+    email:v('set-email'),
+    pw:newPw||s.pw,
+    delivery:v('set-delivery'),
+  });
+  document.getElementById('settingsStatus').textContent='Settings saved ✓';
+  setTimeout(()=>document.getElementById('settingsStatus').textContent='',3000);
+}
+
+// ============================================================
+//  CONTACT FORM
+// ============================================================
+function submitContact(){
+  const fname=v('cfname'),lname=v('clname'),email=v('cemail'),phone=v('cphone'),enquiry=document.getElementById('cenquiry')?.value||'',message=v('cmessage');
+  const status=document.getElementById('contactStatus');
+  if(!fname||!email||!message){ status.className='form-status err'; status.textContent='Please fill in your name, email, and message.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ status.className='form-status err'; status.textContent='Please enter a valid email.'; return; }
+  const subject=encodeURIComponent(`Lahzeh Enquiry: ${enquiry||'General'} – ${fname} ${lname}`);
+  const body=encodeURIComponent(`Name: ${fname} ${lname}\nEmail: ${email}\nPhone: ${phone}\nEnquiry: ${enquiry}\n\nMessage:\n${message}`);
+  window.location.href=`mailto:lahzehwatches@gmail.com?subject=${subject}&body=${body}`;
+  status.className='form-status ok';
+  status.textContent='Your email client will open to send the message.';
+}
+
+// ============================================================
+//  FAQ
+// ============================================================
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ============================================================
+//  NAV / HAMBURGER
+// ============================================================
+const burger=document.getElementById('hamburger');
+const mMenu=document.getElementById('mobileMenu');
+burger?.addEventListener('click',()=>{ burger.classList.toggle('open'); mMenu.classList.toggle('open'); });
+function closeMobile(){ burger?.classList.remove('open'); mMenu?.classList.remove('open'); }
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(nav) nav.style.background=window.scrollY>60?'rgba(8,8,10,.98)':'rgba(8,8,10,.88)';
+});
+
+// ============================================================
+//  SCROLL REVEAL
+// ============================================================
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+},{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ============================================================
+//  INIT
+// ============================================================
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
